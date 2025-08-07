@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0a0a;
+            color: #fafafa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .button {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+        }
+        .button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>RAG Chat Frontend - Test Page</h1>
+        <p>This is a test to verify the server is working.</p>
+        <button class="button" onclick="window.location.href='/'">Go to App</button>
+        <button class="button" onclick="window.location.href='/login'">Go to Login</button>
+        
+        <h2>Server Status</h2>
+        <p id="status">Checking...</p>
+        
+        <script>
+            document.getElementById('status').textContent = 'Server is running! Time: ' + new Date().toLocaleString();
+        </script>
+    </div>
+</body>
+</html>

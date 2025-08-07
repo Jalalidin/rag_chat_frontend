@@ -5,46 +5,241 @@
 :root {
   --background: #0a0a0a;
   --foreground: #fafafa;
-  --muted: #27272a;
+  --muted: #1a1a1a;
   --muted-foreground: #a1a1aa;
-  --border: #27272a;
-  --input: #27272a;
-  --primary: #2563eb;
-  --primary-foreground: #fafafa;
+  --border: #2a2a2a;
+  --input: #1a1a1a;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #6b7280;
+  --accent: #10b981;
+  --destructive: #ef4444;
+  --warning: #f59e0b;
+  --success: #10b981;
+  --card: #111111;
+  --popover: #1a1a1a;
+  --radius: 0.5rem;
+}
+
+/* Dark theme variables */
+[data-theme="dark"] {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --card: 222.2 84% 4.9%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222.2 84% 4.9%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 217.2 91.2% 59.8%;
+  --primary-foreground: 222.2 84% 4.9%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 224.3 76.3% 94.1%;
+}
+
+* {
+  border-color: var(--border);
 }
 
 body {
-  @apply bg-[var(--background)] text-[var(--foreground)];
+  @apply bg-[var(--background)] text-[var(--foreground)] font-sans antialiased;
+  font-feature-settings: "rlig" 1, "calt" 1;
 }
 
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Chat message styling */
 .chat-message {
-  @apply px-4 py-3 rounded-lg;
+  @apply px-4 py-3 rounded-xl max-w-4xl;
+  animation: fadeInUp 0.3s ease-out;
 }
 
 .user-message {
-  @apply bg-[var(--muted)] text-[var(--foreground)];
+  @apply bg-[var(--primary)] text-[var(--primary-foreground)] ml-auto;
+  background: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%);
 }
 
 .assistant-message {
-  @apply bg-[var(--muted)] text-[var(--foreground)];
+  @apply bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)];
+  background: linear-gradient(135deg, var(--card) 0%, #1a1a1a 100%);
 }
 
 .message-input {
-  @apply w-full px-4 py-3 bg-[var(--input)] border border-[var(--border)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--primary)] text-[var(--foreground)] placeholder-[var(--muted-foreground)];
+  @apply w-full px-4 py-3 bg-[var(--input)] border border-[var(--border)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--primary)] text-[var(--foreground)] placeholder-[var(--muted-foreground)] transition-all duration-200;
 }
 
 .sidebar {
-  @apply bg-[var(--background)] border-r border-[var(--border)] w-80;
+  @apply bg-[var(--background)] border-r border-[var(--border)] backdrop-blur-sm;
+  background: linear-gradient(180deg, var(--background) 0%, #0f0f0f 100%);
 }
 
 .new-chat-button {
-  @apply flex items-center gap-2 w-full px-4 py-2 bg-[var(--muted)] hover:bg-opacity-80 text-[var(--foreground)] rounded-lg transition-colors;
+  @apply flex items-center gap-2 w-full px-4 py-3 bg-gradient-to-r from-[var(--primary)] to-blue-600 hover:from-blue-600 hover:to-[var(--primary)] text-white rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-[1.02];
 }
 
 .chat-item {
-  @apply flex items-center gap-2 px-4 py-2 hover:bg-[var(--muted)] rounded-lg cursor-pointer transition-colors;
+  @apply flex items-center gap-3 px-4 py-3 hover:bg-[var(--muted)] rounded-xl cursor-pointer transition-all duration-200;
 }
 
 .chat-item.active {
-  @apply bg-[var(--muted)];
+  @apply bg-[var(--muted)] border border-[var(--border)];
+}
+
+.chat-item:hover {
+  @apply transform translate-x-1;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes wave {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-wave {
+  animation: wave 1.6s linear infinite;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transform: translateX(-100%);
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.3s ease-out;
+}
+
+/* Typing indicator */
+.typing-indicator {
+  @apply flex items-center space-x-1;
+}
+
+.typing-dot {
+  @apply w-2 h-2 bg-[var(--muted-foreground)] rounded-full;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Focus styles */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:ring-offset-2 focus:ring-offset-[var(--background)];
+}
+
+/* Custom prose styles for markdown */
+.prose {
+  @apply text-[var(--foreground)];
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  @apply text-[var(--foreground)];
+}
+
+.prose p {
+  @apply text-[var(--foreground)];
+}
+
+.prose code {
+  @apply bg-[var(--muted)] text-[var(--foreground)] px-1 py-0.5 rounded text-sm;
+}
+
+.prose pre {
+  @apply bg-[var(--muted)] border border-[var(--border)] rounded-lg;
+}
+
+.prose blockquote {
+  @apply border-l-[var(--primary)] text-[var(--muted-foreground)];
+}
+
+.prose a {
+  @apply text-[var(--primary)] hover:underline;
+}
+
+/* Loading skeleton */
+.skeleton {
+  @apply bg-[var(--muted)] animate-pulse rounded;
+}
+
+/* Gradient backgrounds */
+.gradient-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%);
+}
+
+.gradient-secondary {
+  background: linear-gradient(135deg, var(--muted) 0%, #2a2a2a 100%);
 }
